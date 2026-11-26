@@ -46,28 +46,6 @@ Verifies strict monotonicity on `BonusMalus` (automatically capturing the French
 ![LightGBM Interpretability](visualisation/plots/lgbm/lgbm_interpretability.png)
 
 ---
-
-## Repository Structure
-
-```text
-glm_pricing/
-├── data/
-│   ├── 00_eda.py                     # OpenML ingestion, relational & data-quality audits, EDA plots
-│   ├── data_prep.py                  # Per-claim €50k capping, paid-claim targets, GroupShuffleSplit
-│   └── eda.png                       # 4-panel empirical EDA dashboard
-├── models/
-│   ├── baseline_02_glm.py            # Quantile-binned 2-step Poisson-Gamma GLM + Normalized Gini
-│   ├── splines_03.py                 # Cubic B-spline Frequency GAM + Tariff-Banded 2-Step GLM
-│   └── tweedie_lgbm_04.py            # 3-model benchmark (2-Step GLM, 1-Step Tweedie GLM, Monotonic LGBM)
-└── visualisation/
-    ├── baseline_glm_plots.py         # Lorenz curve, decile lift, age calibration, exp(beta) relativities
-    ├── splines_plots.py              # Spline-vs-step fit, Freq/Sev/PP multipliers, tariff diagnostics
-    ├── tweedie_lgbm_plots.py         # Overlaid Lorenz curves, Double-Lift chart, LGBM sanity checks
-    └── plots/                        # Generated PNG dashboards (baseline/, splines/, lgbm/)
-```
-
----
-
 ## Setup & Usage
 
 ### 1. Environment Setup (Python 3.12)
