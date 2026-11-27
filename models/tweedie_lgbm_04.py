@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import lightgbm as lgb
 
-from data.data_prep import load_prep_data
-from models.baseline_02_glm import normalized_gini
+from data.data_prep_01 import load_prep_data
+from models.baseline_glm_02 import normalized_gini
 from models.splines_03 import build_tariff_preprocessor, fit_tariff_2step_glm
 from visualisation.tweedie_lgbm_plots import run_all_benchmark_plots
 

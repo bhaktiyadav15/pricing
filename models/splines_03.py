@@ -4,8 +4,8 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from data.data_prep import load_prep_data
-from models.baseline_02_glm import normalized_gini
+from data.data_prep_01 import load_prep_data
+from models.baseline_glm_02 import normalized_gini
 from visualisation.splines_plots import run_all_splines_plots
 
 from sklearn.compose import ColumnTransformer

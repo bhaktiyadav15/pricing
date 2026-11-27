@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from data.data_prep import load_prep_data
+from data.data_prep_01 import load_prep_data
 from visualisation.baseline_glm_plots import run_all_baseline_plots
 
 from sklearn.compose import ColumnTransformer
