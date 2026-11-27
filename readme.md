@@ -10,10 +10,10 @@ All models are trained on €50,000-capped losses with exposure/claim-count weig
 
 | Stage | Model | Normalized Gini ↑ | Tweedie Deviance ($p=1.5$) ↓ | Pred. Mean PP | Actual Mean PP |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Baseline** | Quantile-Binned 2-Step GLM (Poisson × Gamma) | 0.3829 | 84.75 | €163.64 | €179.00 |
-| **Champion GLM** | Spline-Guided Tariff-Banded 2-Step GLM | 0.4152 | 82.90 | €164.19 | €179.00 |
+| **Baseline** | Quantile-Binned 2-Step GLM (Poisson × Gamma) | 0.3911 | 84.50 | €163.73 | €179.00 |
+| **Champion GLM** | Spline-Guided Tariff-Banded 2-Step GLM | 0.4152 | 82.90 | €164.21 | €179.00 |
 | **Challenger A** | 1-Step Tweedie GLM ($p=1.5$, log-link) | 0.4141 | 82.90 | €165.12 | €179.00 |
-| **Challenger B** | **Balance-Calibrated Monotonic LightGBM** | **0.4300** | **82.08** | **€164.21** | €179.00 |
+| **Challenger B** | **Balance-Calibrated Monotonic LightGBM** | **0.4295** | **81.71** | **€164.23** | €179.00 |
 
 ### Headline Findings
 * **+0.0323 Gini jump within linear GLMs:** Replacing equal-count quantile bins with spline-guided actuarial tariff bands unlocked the steep right tail of `BonusMalus` and separated high-risk `18–21` novice drivers from `22–25`.
