@@ -16,8 +16,8 @@ All models are trained on €50,000-capped losses with exposure/claim-count weig
 | **Challenger B** | **Balance-Calibrated Monotonic LightGBM** | **0.4295** | **81.71** | **€164.23** | €179.00 |
 
 ### Headline Findings
-* **+0.0323 Gini jump within linear GLMs:** Replacing equal-count quantile bins with spline-guided actuarial tariff bands unlocked the steep right tail of `BonusMalus` and separated high-risk `18–21` novice drivers from `22–25`.
-* **+0.0148 additional Gini from Monotonic LightGBM:** Native continuous splits and learned feature interactions (notably `DrivAge × BonusMalus`) cut the Tariff GLM's 2× overprediction on `BonusMalus 126+` (€1,440 → €895 vs. €725 actual).
+* **+0.0241 Gini jump within linear GLMs:** Replacing equal-count quantile bins with spline-guided actuarial tariff bands unlocked the steep right tail of `BonusMalus` and separated high-risk `18–21` novice drivers from `22–25`.
+* **+0.0154 additional Gini from Monotonic LightGBM:** Native continuous splits and learned feature interactions (notably `DrivAge × BonusMalus`) cut the Tariff GLM's 2× overprediction on `BonusMalus 126+` (€1,440 → €895 vs. €725 actual).
 * **Restoring the GLM Balance Property for GBDTs:** Regularized Tweedie LightGBM initially underpredicted the portfolio mean by ~8.5% (€150.24 vs. €164.22 training mean). Applying a training-set balance calibration factor restored exact portfolio equilibrium (€164.21) and reduced out-of-sample Tweedie Deviance from `82.18` to `82.08` without altering rankings.
 
 ---
