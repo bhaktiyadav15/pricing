@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from data.data_prep_01 import load_prep_data
 from models.baseline_glm_02 import normalized_gini
 from visualisation.splines_plots import run_all_splines_plots
+from visualisation_2.spline_plot import plot_driver_age_risk_curve, plot_model_ladder_summary, plot_bonus_malus_risk_curve
 
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, SplineTransformer
@@ -123,5 +124,16 @@ if __name__ == '__main__':
         dev=dev,
         add_tariff_bands_fn=add_tariff_bands,
         show=False,  # Set to False to save PNGs silently without pop-up windows
+    )
+    
+    plot_model_ladder_summary()
+    plot_driver_age_risk_curve(
+        df_test=test_df,
+        tariff_glm_pred_pp=pp_tariff
+    )
+    
+    plot_bonus_malus_risk_curve(
+        df_test=test_df,
+        tariff_glm_pred_pp=pp_tariff
     )
 

@@ -5,6 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from data.data_prep_01 import load_prep_data
 from visualisation.baseline_glm_plots import run_all_baseline_plots
+from visualisation_2.baseline_plots import plot_baseline_quantile_blindspot, plot_baseline_risk_separation
 
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import FunctionTransformer, KBinsDiscretizer, OneHotEncoder
@@ -112,4 +113,15 @@ if __name__ == '__main__':
         gini=gini,
         tweedie_dev=tweedie_dev,
         show=False,  # Set to False to save PNGs silently without pop-up windows
+    )
+    
+    plot_baseline_risk_separation(
+        df_test= test_df,
+        pred_pp= test_pp_pred,
+        gini_score=gini,
+    )
+    
+    plot_baseline_quantile_blindspot(
+        df_test=test_df,
+        pred_pp=test_pp_pred,
     )

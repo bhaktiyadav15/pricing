@@ -10,6 +10,7 @@ from data.data_prep_01 import load_prep_data
 from models.baseline_glm_02 import normalized_gini
 from models.splines_03 import build_tariff_preprocessor, fit_tariff_2step_glm
 from visualisation.tweedie_lgbm_plots import run_all_benchmark_plots
+from visualisation_2.tweedie_lgbm_plot import plot_plain_double_lift, plot_balance_calibration_effect, plot_lgbm_feature_importance_plain, plot_lgbm_monotonic_bonus_malus
 
 from sklearn.linear_model import TweedieRegressor
 from sklearn.pipeline import Pipeline
@@ -101,7 +102,8 @@ lgbm_final.fit(X_train_lgbm, y_train_pp_capped, sample_weight=w_train)
 train_pred_capped = lgbm_final.predict(X_train_lgbm)
 lgbm_balance_factor = train_df["ClaimAmountTotal"].sum() / np.sum(train_pred_capped * w_train)
 
-pp_lgbm = lgbm_final.predict(X_test_lgbm) * lgbm_balance_factor
+uncalibrated_pred = lgbm_final.predict(X_test_lgbm)
+pp_lgbm = uncalibrated_pred * lgbm_balance_factor
 
 preds_dict = {
     "Tariff 2-Step GLM": pp_2step,
@@ -132,4 +134,23 @@ run_all_benchmark_plots(
     X_train_lgbm=X_train_lgbm,
     excess_load=lgbm_balance_factor,
     show=False,
+)
+
+plot_balance_calibration_effect(
+    uncalibrated_pred_pp=uncalibrated_pred,
+    calibrated_pred_pp=pp_lgbm,
+)
+plot_plain_double_lift(
+    df_test=test_df,
+    glm_pred_pp=preds_dict['Tariff 2-Step GLM'],
+    lgbm_pred_pp=preds_dict['Monotonic LightGBM']
+)
+plot_lgbm_monotonic_bonus_malus(
+    df_test=test_df,
+    glm_pred_pp=preds_dict['Tariff 2-Step GLM'],
+    lgbm_pred_pp=preds_dict['Monotonic LightGBM'],
+)
+plot_lgbm_feature_importance_plain(
+    model=lgbm_final,
+    feature_names=['DrivAge', 'BonusMalus', 'VehAge', 'Density', 'VehBrand', 'VehPower', 'VehGas', 'Region', 'Area']
 )
