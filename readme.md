@@ -25,7 +25,7 @@ All models are trained on €50,000-capped losses with exposure/claim-count weig
 ## Actuarial & ML Engineering Highlights
 
 * **Zero-Payout Frequency Alignment:** EDA uncovered thousands of policies with `ClaimNb > 0` but no matching payout in the severity table. Modeling `Frequency = SevClaimCount / Exposure` aligned Frequency and Severity onto paid claims and eliminated systematic overpricing.
-* **Leak-Free Entity Grouping (`GroupShuffleSplit`):** Because `freMTPL2` splits mid-term policy endorsements into multiple rows without a persistent customer ID, both the 80/20 train/test split and LightGBM's 15% early-stopping validation split group on a 6-feature driver-vehicle signature (`Area`, `VehBrand`, `VehPower`, `VehAge`, `DrivAge`, `Region`).
+* **Group-Aware Splitting (`GroupShuffleSplit`) to Mitigate Entity Leakage:** Because `freMTPL2` splits mid-term policy endorsements into multiple rows without a persistent customer ID, both the 80/20 train/test split and LightGBM's 15% early-stopping validation split group on a 6-feature driver-vehicle signature (`Area`, `VehBrand`, `VehPower`, `VehAge`, `DrivAge`, `Region`).
 * **Per-Claim Large-Loss Capping & Catastrophe Loading:** Extreme bodily injury claims are clipped at €50,000 *before* policy-level aggregation to prevent single €4M outliers from hijacking parameters; the removed tail mass is restored via a training-only catastrophe excess load (`~1.27x`).
 * **Regulatory Monotonicity:** Enforcing `monotone_constraints` (`+1` on `BonusMalus`) guarantees non-decreasing premiums as a driver's penalty score worsens, eliminating sparse-tail inversions seen in unconstrained splines and GLMs.
 
