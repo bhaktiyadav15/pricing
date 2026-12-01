@@ -33,25 +33,32 @@ All models are trained on €50,000-capped losses with exposure/claim-count weig
 
 ## Visual Diagnostics
 
-### 1. Spline-Guided Tariff Structure & Frequency vs. Severity Decomposition
-Cubic B-splines isolate true multivariate risk shapes (exposing the midlife `DrivAge` bump around age 48 after controlling for `BonusMalus`) and guide clean, auditable tariff cutoffs.
-![Tariff Structure](visualisation/plots/splines/tariff_structure.png)
+### 1. Baseline GLM Blindspot: Why Quantile Bins Miss High-Risk Drivers
+Equal-count quantile buckets lump high-penalty drivers together, causing the baseline GLM to severely underprice `BonusMalus 101–125` (€367 predicted vs. €797 actual) and `126+` (€394 vs. €725 actual):
 
-### 2. Champion vs. Challenger: Double-Lift Chart & Bonus-Malus Calibration
-Sorting policies by the `LightGBM / GLM` prediction ratio shows actual losses following LightGBM at both extremes—catching GLM overpricing in Decile 1 (€230 GLM vs. €144 LGBM vs. €101 actual) and GLM underpricing in Decile 10 (€142 GLM vs. €221 LGBM vs. €335 actual).
-![Double Lift](visualisation/plots/lgbm/double_lift_glm_vs_lgbm.png)
+![Baseline GLM Bonus-Malus Blindspot](visualisation_2/plots/baseline/baseline_bonus_malus_blindspot.png)
 
-### 3. LightGBM Interpretability & Learned Interactions
-Verifies strict monotonicity on `BonusMalus` (automatically capturing the French `BM = 100` entry tier cliff) and uncovers non-multiplicative `DrivAge × BonusMalus` interactions that can be distilled back into production GLMs.
-![LightGBM Interpretability](visualisation/plots/lgbm/lgbm_interpretability.png)
+### 2. Spline-Guided Tariff Bands: Recovering Non-Linear Risk Structure
+Using cubic B-splines (`SplineTransformer`) to inspect continuous risk curves before defining discrete underwriting bands lifted Normalized Gini by **+0.0241** over quantile binning and isolated the sharp risk drop between `18–21` and `22–25` drivers:
+
+![Tariff Band Gini Lift](visualisation_2/plots/splines/tariff_band_lift.png)
+
+![Driver Age Tariff Curve](visualisation_2/plots/splines/driver_age_tariff_curve.png)
+
+### 3. Monotonic LightGBM vs. Tariff GLM: Tail Control & Double-Lift Validation
+Enforcing a `+1` monotonicity constraint on `BonusMalus` ensures prices rise fairly as driving records worsen while taming the Tariff GLM's overshoot on `126+` policies (`€1,448` → `€1,071`). Ordering policies by the `LightGBM / GLM` quote ratio confirms that where the two models disagree most, actual claim costs track LightGBM:
+
+![Monotonic LightGBM Penalty Guardrail](visualisation_2/plots/lgbm/monotonic_penalty_guardrail.png)
+
+![Where LightGBM and GLM Disagree](visualisation_2/plots/lgbm/where_models_disagree.png)
 
 ---
 ## Setup & Usage
 
 ### 1. Environment Setup (Python 3.12)
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/glm-pricing.git
-cd glm-pricing
+git clone [https://github.com/](https://github.com/)<your-username>/pricing.git
+cd pricing
 
 python3 -m venv .venv
 source .venv/bin/activate
